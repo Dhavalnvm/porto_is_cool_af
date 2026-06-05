@@ -133,6 +133,16 @@ export const GALLERY_TEXTURES_BASE = [
     '/textures/gallery/bird_gray.webp',
     '/textures/gallery/klamerka.webp',
     '/textures/gallery/openliveproject.webp',
+    // Dhaval's tech-stack logo PNGs (coloured)
+    '/textures/gallery/1.png',
+    '/textures/gallery/2.png',
+    '/textures/gallery/4.png',
+    '/textures/gallery/5.png',
+    '/textures/gallery/6.png',
+    '/textures/gallery/7.png',
+    '/textures/gallery/8.png',
+    '/textures/gallery/9.png',
+    '/textures/gallery/11.png',
 ];
 
 export const GALLERY_TEXTURES_VERSIONED = [
@@ -144,17 +154,8 @@ export const GALLERY_TEXTURES_VERSIONED = [
     // Card back
     'tylkartki',
     'przyciskdotylukartki',
-    // Tech stack logos
-    'csslogo',
-    'elementorlogo',
-    'firebaselogo',
-    'htmllogo',
-    'jslogo',
-    'netlifylogo',
-    'phplogo',
+    // React logo (only template tech logo still used)
     'reactlogo',
-    'tailwindlogo',
-    'wordpresslogo',
 ];
 
 export const GALLERY_TEXTURES = [
@@ -190,37 +191,28 @@ export const ABOUT_TEXTURES = [
     '/textures/about/SOTM_painted.webp',
     '/textures/about/button.webp',
     '/textures/about/button_painted.webp',
-    // Award images (for overlay)
-    '/textures/about/SOTDAYYOUNGMULTICSSWINNER.webp',
-    '/textures/about/SOTDAYYOUNGMULTIGSAP.webp',
-    '/textures/about/SOTDAYYOUNGMULTIORPETRON.webp',
-    '/textures/about/SOTDAYYOUNGMULTIDESIGNNOMINESS.webp',
-    // Journey islands
-    '/textures/about/uowyspa.webp',
-    '/textures/about/freelancewyspa.webp',
-    // Skill balloons - large
-    '/textures/about/reactduzybalon.webp',
-    '/textures/about/reactduzybalon_painted.webp',
-    '/textures/about/threejsduzybalon.webp',
-    '/textures/about/threejsduzybalon_painted.webp',
-    '/textures/about/GSAPduzybalon.webp',
-    '/textures/about/GSAPduzybalon_painted.webp',
-    // Skill balloons - medium
-    '/textures/about/JSSREDNIBALON.webp',
-    '/textures/about/JSSREDNIBALON_painted.webp',
-    '/textures/about/csssrednibalon.webp',
-    '/textures/about/csssrednibalon_painted.webp',
-    '/textures/about/nextjssrednibalon.webp',
-    '/textures/about/nextjssrednibalon_painted.webp',
-    // Skill balloons - small
-    '/textures/about/htmlmalybalon.webp',
-    '/textures/about/htmlmalybalon_painted.webp',
-    '/textures/about/gitmalybalon.webp',
-    '/textures/about/gitmalybalon_painted.webp',
-    '/textures/about/figmamalybalon.webp',
-    '/textures/about/figmamalybalon_painted.webp',
-    '/textures/about/firebasemalybalon.webp',
-    '/textures/about/firebasemalybalon_painted.webp',
+    // Journey islands (Dhaval)
+    '/textures/about/UG.png',
+    '/textures/about/internshipwyspa.png',
+    // Skill balloons (Dhaval) — sketch outline (1.x) + coloured
+    '/textures/about/1.1.png',
+    '/textures/about/1.2.png',
+    '/textures/about/1.3.png',
+    '/textures/about/1.4.png',
+    '/textures/about/1.5.png',
+    '/textures/about/1.6.png',
+    '/textures/about/1.7.png',
+    '/textures/about/1.8.png',
+    '/textures/about/1.9.png',
+    '/textures/about/pythonbalon.png',
+    '/textures/about/2.png',
+    '/textures/about/3.png',
+    '/textures/about/4.png',
+    '/textures/about/5.png',
+    '/textures/about/6.png',
+    '/textures/about/7.png',
+    '/textures/about/8.png',
+    '/textures/about/hell1.png',
     // Clouds
     '/textures/clouds/1131c3eb-dfae-423f-924b-ff39d8ccd6dc.webp',
     '/textures/clouds/254b8ec8-d6f7-4275-956f-7bab65b2ce2d.webp',

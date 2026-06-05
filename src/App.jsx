@@ -28,17 +28,25 @@ import './styles/main.scss';
 // --- CONDITIONAL ASSET PRELOADING ---
 // On high-end devices, preloads everything for zero stutter.
 // On mobile/low-end devices, only preloads core textures to prevent Out Of Memory crashes.
-import { 
-  ENTRANCE_TEXTURES, 
-  CORRIDOR_TEXTURES, 
+import {
+  ENTRANCE_TEXTURES,
+  CORRIDOR_TEXTURES,
   UI_TEXTURES,
-  PRELOAD_ALL, 
+  GALLERY_TEXTURES,
+  CONTACT_TEXTURES,
   PRELOAD_LOADER,
   ABOUT_TEXTURES,
   IMAGE_ASSETS,
   filterTexturesByDevice
 } from './config/texturePreloadList';
 import { TextureLoader } from 'three';
+
+// Run a callback once the browser is idle (after first paint), with a fallback.
+const onIdle = (cb) => {
+  if (typeof window === 'undefined') return;
+  if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(cb, { timeout: 4000 });
+  else setTimeout(cb, 2000);
+};
 
 // Standard Browser-level Image Preloader (for <img> tags)
 const preloadBrowserImage = (path) => {
@@ -66,11 +74,19 @@ if (isLowEnd) {
   filteredCore.forEach(path => useTexture.preload(path));
   filteredAbout.forEach(path => useLoader.preload(TextureLoader, path));
 } else {
-  const filteredAll = filterTexturesByDevice(PRELOAD_ALL, supportsHover);
-  const filteredLoader = filterTexturesByDevice(PRELOAD_LOADER, supportsHover);
-  
-  filteredAll.forEach(path => useTexture.preload(path));
-  filteredLoader.forEach(path => useLoader.preload(TextureLoader, path));
+  // 1) Preload ONLY what the first view needs (entrance + corridor + UI + images)
+  //    immediately, so the scene appears fast instead of waiting on every room's textures.
+  const CORE = [...ENTRANCE_TEXTURES, ...CORRIDOR_TEXTURES, ...UI_TEXTURES, ...IMAGE_ASSETS];
+  filterTexturesByDevice(CORE, supportsHover).forEach(path => useTexture.preload(path));
+
+  // 2) Defer the heavy room textures until the browser is idle (after first paint),
+  //    so they don't compete with the entrance for bandwidth on initial load.
+  const ROOM_TEX = filterTexturesByDevice([...GALLERY_TEXTURES, ...CONTACT_TEXTURES], supportsHover);
+  const ROOM_LOADER = filterTexturesByDevice(PRELOAD_LOADER, supportsHover);
+  onIdle(() => {
+    ROOM_TEX.forEach(path => useTexture.preload(path));
+    ROOM_LOADER.forEach(path => useLoader.preload(TextureLoader, path));
+  });
 }
 
 const FONT_URL = 'https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff';
