@@ -1,4 +1,4 @@
-# 🧠 Dhaval Smart | Interactive 3D AI & ML Engineer Portfolio
+# Dhaval Smart | Interactive 3D AI & ML Engineer Portfolio
 
 <div align="center">
   <img src="https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react" alt="React" />
@@ -15,7 +15,7 @@ An immersive, hand-drawn **3D WebGL portfolio** for **Dhaval Smart** — an AI &
 > [!NOTE]
 > Enable hardware acceleration in your browser for the smoothest 60 FPS experience.
 
-## 🚪 The Rooms
+## The Rooms
 
 | Room | What's inside |
 | --- | --- |
@@ -25,14 +25,14 @@ An immersive, hand-drawn **3D WebGL portfolio** for **Dhaval Smart** — an AI &
 | **The Studio** | A rotating monitor tower of **achievements**: hackathon wins (TVs), research papers (monitors), and competitions & certifications (phones). Click a screen for details. |
 | **Contact** | A message-in-a-bottle scene with floating barrels linking to LinkedIn, GitHub, Email, and Research. |
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Rendering:** React 19, Three.js, React Three Fiber, @react-three/drei, @react-three/postprocessing
 - **Animation:** GSAP (timelines, ScrollTrigger-style camera flights)
 - **Build:** Vite 7 + `vite-plugin-compression`, SCSS
 - **Assets:** hand-drawn `.webp`/`.png` textures, custom brush-stroke reveal shaders, positional audio
 
-## ⚡ Performance Notes
+## Performance Notes
 
 The experience streams a lot of hand-painted art, so loading is tuned for the real web:
 
@@ -42,7 +42,7 @@ The experience streams a lot of hand-painted art, so loading is tuned for the re
 4. **Adaptive device tiering** — detects memory / CPU / viewport to scale DPR, antialiasing, and how aggressively textures preload.
 5. **SEO fallback** — a visually-hidden semantic DOM tree mirrors the 3D content for crawlers.
 
-## 🏗️ Scene Architecture
+## Scene Architecture
 
 ```mermaid
 graph TD;
@@ -63,7 +63,7 @@ graph TD;
     L -.-> M(GPU Memory);
 ```
 
-## 💻 Local Development
+## Local Development
 
 Requires **Node.js v20+**.
 
@@ -82,7 +82,7 @@ npm run preview
 > [!TIP]
 > After adding new image art to `public/textures/`, run `node scripts/optimize_textures.cjs` to keep the runtime textures right-sized — an image only needs to be about as large as it appears on screen.
 
-## 📫 Contact
+## Contact
 
 - **GitHub:** [Dhavalnvm](https://github.com/Dhavalnvm)
 - **LinkedIn:** [dhaval-smart](https://www.linkedin.com/in/dhaval-smart-61065424b/)
